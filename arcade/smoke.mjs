@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root=resolve('dist');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.wasm':'application/wasm','.json':'application/json','.zip':'application/zip'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.wasm':'application/wasm','.json':'application/json','.zip':'application/zip','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,'http://localhost');
@@ -24,6 +24,23 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.url().includes('/vendor/')&&r.status()>=400)failedAssets.push(r.url()+' '+r.status());});
  await page.goto(base,{waitUntil:'domcontentloaded'});
+ await page.locator('#case-study').scrollIntoViewIfNeeded();
+ assert.equal(await page.locator('.ev-panel').count(),6);
+ for(const src of await page.locator('.ev-panel img').evaluateAll(imgs=>imgs.map(i=>i.src))){
+  const r=await page.request.get(src);assert.equal(r.status(),200);
+ }
+ await page.locator('#ev-next').click();
+ assert.equal(await page.locator('#ev-counter').innerText(),'02 / 06');
+ assert.equal(await page.locator('#ev-title').innerText(),'Página falsa');
+ await page.locator('#ev-zoom').click();
+ assert.equal(await page.locator('#ev-lightbox').evaluate(d=>d.open),true);
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#ev-lightbox').evaluate(d=>d.open),false);
+ await page.locator('#lang').click();
+ await page.waitForFunction(()=>document.querySelector('#ev-title').textContent==='Fake page');
+ await page.locator('#lang').click();
+ await page.locator('#ev-prev').click();
+ assert.equal(await page.locator('#ev-counter').innerText(),'01 / 06');
  await page.locator('#playground').scrollIntoViewIfNeeded();
  await page.locator('#farmSpeed').selectOption('4');
  await page.locator('#farmExample').click();

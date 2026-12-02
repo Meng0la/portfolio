@@ -11,6 +11,10 @@ for(const [src,,names] of targets) for(const name of names) await stat(join(src,
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist',{recursive:true});
 await copyFile('index.html','dist/index.html');
+await mkdir('dist/estudo-de-caso',{recursive:true});
+for(const name of ["01-anatomia.webp","02-pagina-falsa.webp","03-dados-pendencia.webp","04-guia-pagamento.webp","05-pagamento-confirmado.webp","06-cobranca-pix.webp"]){
+ await copyFile('../public/estudo-de-caso/'+name,'dist/estudo-de-caso/'+name);
+}
 for(const [src,dst,names] of targets){
  await mkdir('dist/vendor/'+dst,{recursive:true});
  for(const name of names) await copyFile(join(src,name),join('dist/vendor',dst,name));
