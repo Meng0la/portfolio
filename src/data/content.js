@@ -49,7 +49,7 @@ export const ui = {
     experience: { eyebrow: 'Competências', title: 'Competências demonstradas no código.' },
     education: { eyebrow: 'Formação', title: 'Formação acadêmica.' },
     contact: { eyebrow: 'Contato', title: 'Vamos construir algo útil?', body: 'Aberto a oportunidades em manutenção industrial (PCM), segurança da informação, backend e automação. O caminho mais rápido é o LinkedIn ou o e-mail.' },
-    labels: { viewDetails: 'Ver detalhes', viewRepo: 'Ver repositório', internal: 'Case interno', noRepo: 'Projeto interno · sem repositório público', problem: 'Problema que resolve', features: 'Principais funcionalidades', architecture: 'Arquitetura', challenge: 'Desafio técnico', demonstrates: 'O que demonstra', techUsed: 'Tecnologias' },
+    labels: { viewDetails: 'Ver detalhes', viewRepo: 'Ver repositório', viewLive: 'Abrir projeto', internal: 'Case interno', noRepo: 'Projeto interno · sem repositório público', problem: 'Problema que resolve', features: 'Principais funcionalidades', architecture: 'Arquitetura', challenge: 'Desafio técnico', demonstrates: 'O que demonstra', techUsed: 'Tecnologias' },
     footer: 'Projetado com foco em clareza, evidência e privacidade.',
   },
   en: {
@@ -75,7 +75,7 @@ export const ui = {
     experience: { eyebrow: 'Skills', title: 'Skills demonstrated in the code.' },
     education: { eyebrow: 'Education', title: 'Academic background.' },
     contact: { eyebrow: 'Contact', title: 'Let’s build something useful?', body: 'Open to opportunities in industrial maintenance (PCM), information security, backend and automation. The fastest way is LinkedIn or e-mail.' },
-    labels: { viewDetails: 'View details', viewRepo: 'View repository', internal: 'Internal case', noRepo: 'Internal project · no public repository', problem: 'Problem it solves', features: 'Key features', architecture: 'Architecture', challenge: 'Technical challenge', demonstrates: 'What it shows', techUsed: 'Technologies' },
+    labels: { viewDetails: 'View details', viewRepo: 'View repository', viewLive: 'Open live project', internal: 'Internal case', noRepo: 'Internal project · no public repository', problem: 'Problem it solves', features: 'Key features', architecture: 'Architecture', challenge: 'Technical challenge', demonstrates: 'What it shows', techUsed: 'Technologies' },
     footer: 'Designed with a focus on clarity, evidence and privacy.',
   },
 }
@@ -232,10 +232,12 @@ export const education = [
 // ---------------------------------------------------------------------------
 export const stack = [
   { area: { pt: 'Linguagens', en: 'Languages' }, items: ['Python', 'PHP', 'JavaScript', 'TypeScript', 'Kotlin', 'SQL'] },
-  { area: { pt: 'Backend & APIs', en: 'Backend & APIs' }, items: ['PHP (PDO)', 'FastAPI', 'Node / Vite', 'Edge Functions (Deno)', 'REST', 'Webhooks'] },
+  { area: { pt: 'Backend & APIs', en: 'Backend & APIs' }, items: ['PHP (PDO)', 'FastAPI', 'Node.js', 'Fastify', 'Zod', 'Edge Functions (Deno)', 'REST', 'Webhooks'] },
   { area: { pt: 'Frontend', en: 'Frontend' }, items: ['React 19', 'Vue 3', 'Tailwind CSS', 'Vite', 'Pinia', 'PWA'] },
+  { area: { pt: 'Visualização de dados', en: 'Data visualization' }, items: ['MapLibre GL JS', 'Apache ECharts', 'Cytoscape.js'] },
   { area: { pt: 'Banco de Dados', en: 'Databases' }, items: ['PostgreSQL', 'MySQL / MariaDB', 'Supabase', 'SQLite', 'Row Level Security', 'pg_cron'] },
-  { area: { pt: 'Infra & DevOps', en: 'Infra & DevOps' }, items: ['Docker', 'Linux', 'Cloudflare Workers', 'GitHub Actions', 'XAMPP / Apache', 'Redes'] },
+  { area: { pt: 'Infra & DevOps', en: 'Infra & DevOps' }, items: ['Docker', 'Linux', 'Cloudflare Workers', 'Render', 'GitHub Actions', 'XAMPP / Apache', 'Redes'] },
+  { area: { pt: 'Testes', en: 'Testing' }, items: ['Playwright', 'Node.js Test Runner'] },
   { area: { pt: 'Segurança', en: 'Security' }, items: ['MITRE ATT&CK', 'OSINT / Recon', 'Pentest (lab)', 'Forense digital', 'Sliver C2', 'RBAC / RLS'] },
 ]
 
@@ -269,6 +271,40 @@ export const projects = [
     challenges: { pt: 'Garantir isolamento real entre setores num único app público, a segurança vive no banco (RLS), não na UI, e manter anonimato ponta a ponta na pesquisa de RH.', en: 'Guaranteeing real isolation between sectors in a single public app, security lives in the database (RLS), not the UI, and keeping end-to-end anonymity in the HR survey.' },
     demonstrates: { pt: 'Capacidade de arquitetar, desenvolver e operar sozinho um sistema crítico, com decisões corretas de segurança de dados e automação.', en: 'Ability to architect, build and operate a critical system single-handedly, with sound data-security and automation decisions.' },
     note: { pt: 'Versão pública/sanitizada do sistema. ~530 commits no repositório de trabalho.', en: 'Public/sanitized version of the system. ~530 commits in the working repository.' },
+  },
+  {
+    id: 'observabr', name: 'ObservaBR', category: 'Backend & APIs', featured: true, status: 'desenvolvimento',
+    repo: 'https://github.com/Meng0la/ObservaBR',
+    liveUrl: 'https://observabr.onrender.com',
+    tech: ['TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'Supabase', 'Vite', 'MapLibre GL JS', 'Apache ECharts', 'Cytoscape.js', 'Zod', 'Docker', 'Render', 'GitHub Actions', 'Playwright'],
+    short: {
+      pt: 'Plataforma independente de transparência pública para consultar dados da Câmara dos Deputados e rastrear suas fontes.',
+      en: 'Independent civic transparency platform for exploring data from Brazil’s Chamber of Deputies and tracing it to its sources.',
+    },
+    problem: {
+      pt: 'Consultar perfis, despesas, proposições e votações exige cruzar registros de diferentes consultas oficiais. O ObservaBR reúne esses dados e documenta a origem e a cobertura de cada consulta.',
+      en: 'Exploring profiles, spending, bills and votes requires cross-referencing records from different official endpoints. ObservaBR brings the records together and documents their sources and coverage.',
+    },
+    features: {
+      pt: ['Diretório de deputados com busca e filtros.', 'Consulta de despesas, proposições, votações e votos nominais.', 'API Explorer, exportação CSV/JSON e metadados de origem.'],
+      en: ['Deputy directory with search and filters.', 'Spending, bills, votes and roll-call records.', 'API Explorer, CSV/JSON exports and source metadata.'],
+    },
+    architecture: {
+      pt: 'Frontend em Vite e API Fastify em TypeScript, executados no Render. PostgreSQL no Supabase com migrações versionadas. O worker Scout coleta e enriquece dados oficiais, com tarefas complementares agendadas no GitHub Actions.',
+      en: 'Vite frontend and a TypeScript Fastify API running on Render. PostgreSQL on Supabase with versioned migrations. The Scout worker collects and enriches official data, with supplementary jobs scheduled in GitHub Actions.',
+    },
+    challenges: {
+      pt: 'Integrar registros oficiais com cobertura parcial, preservar a origem e o histórico das evidências e separar as permissões de consulta e coleta.',
+      en: 'Integrating official records with partial coverage, preserving evidence provenance and history, and separating read and collection privileges.',
+    },
+    demonstrates: {
+      pt: 'Engenharia de dados, APIs REST, visualização interativa, testes automatizados e operação em nuvem.',
+      en: 'Data engineering, REST APIs, interactive visualization, automated testing and cloud operations.',
+    },
+    note: {
+      pt: 'MVP público em desenvolvimento, com cobertura parcial dos dados da Câmara dos Deputados.',
+      en: 'Public MVP under development, with partial coverage of Chamber of Deputies data.',
+    },
   },
   {
     id: 'cyberlab', name: 'CyberLab', category: 'Cibersegurança', featured: true, status: 'desenvolvimento',
