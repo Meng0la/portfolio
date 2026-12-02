@@ -39,7 +39,7 @@ function ProjectModal({ p, onClose }) {
         transition={{ type: 'spring', damping: 30, stiffness: 320 }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="modal-close" onClick={onClose} aria-label="Fechar">✕</button>
+        <button className="modal-close" onClick={onClose} aria-label={t.labels.close}>✕</button>
 
         <div className="modal-meta">
           <span>{p.category}</span>
@@ -178,7 +178,7 @@ export function Featured({ onOpen }) {
             <button
               className="carousel-btn"
               type="button"
-              aria-label="Anterior"
+              aria-label={t.labels.previous}
               disabled={index === 0}
               onClick={() => scrollToCard(index - 1)}
             >
@@ -190,7 +190,7 @@ export function Featured({ onOpen }) {
                   key={p.id}
                   type="button"
                   className={`carousel-dot ${i === index ? 'on' : ''}`}
-                  aria-label={`Ir ao card ${i + 1}`}
+                  aria-label={`${t.labels.goToProject} ${p.name}`}
                   onClick={() => scrollToCard(i)}
                 />
               ))}
@@ -198,7 +198,7 @@ export function Featured({ onOpen }) {
             <button
               className="carousel-btn"
               type="button"
-              aria-label="Próximo"
+              aria-label={t.labels.next}
               disabled={index === featured.length - 1}
               onClick={() => scrollToCard(index + 1)}
             >
@@ -233,7 +233,7 @@ export function AllProjects({ onOpen }) {
           <label className="project-search"><span className="sr-only">{t.projects.search}</span><Search size={16} aria-hidden="true" /><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.projects.search} /></label>
           <p className="project-count" role="status">{list.length} / {projects.length} {t.projects.count}</p>
         </div>
-        <div className="filters" role="group" aria-label="Filter">
+        <div className="filters" role="group" aria-label={t.labels.filters}>
           {filterTabs.map((f) => (
             <button
               key={f.key}
