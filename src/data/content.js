@@ -49,7 +49,7 @@ export const ui = {
     experience: { eyebrow: 'Competências', title: 'Competências demonstradas no código.' },
     education: { eyebrow: 'Formação', title: 'Formação acadêmica.' },
     contact: { eyebrow: 'Contato', title: 'Vamos construir algo útil?', body: 'Aberto a oportunidades em manutenção industrial (PCM), segurança da informação, backend e automação. O caminho mais rápido é o LinkedIn ou o e-mail.' },
-    labels: { viewDetails: 'Ver detalhes', viewRepo: 'Ver repositório', viewLive: 'Abrir projeto', internal: 'Case interno', noRepo: 'Projeto interno · sem repositório público', problem: 'Problema que resolve', features: 'Principais funcionalidades', architecture: 'Arquitetura', challenge: 'Desafio técnico', demonstrates: 'O que demonstra', techUsed: 'Tecnologias' },
+    labels: { viewDetails: 'Ver detalhes', viewRepo: 'Ver repositório', viewLive: 'Abrir projeto', close: 'Fechar', previous: 'Anterior', next: 'Próximo', goToProject: 'Ir ao projeto', filters: 'Filtros de projetos', skip: 'Pular para o conteúdo', internal: 'Case interno', noRepo: 'Projeto interno · sem repositório público', problem: 'Problema que resolve', features: 'Principais funcionalidades', architecture: 'Arquitetura', challenge: 'Desafio técnico', demonstrates: 'O que demonstra', techUsed: 'Tecnologias' },
     footer: 'Projetado com foco em clareza, evidência e privacidade.',
   },
   en: {
@@ -75,7 +75,7 @@ export const ui = {
     experience: { eyebrow: 'Skills', title: 'Skills demonstrated in the code.' },
     education: { eyebrow: 'Education', title: 'Academic background.' },
     contact: { eyebrow: 'Contact', title: 'Let’s build something useful?', body: 'Open to opportunities in industrial maintenance (PCM), information security, backend and automation. The fastest way is LinkedIn or e-mail.' },
-    labels: { viewDetails: 'View details', viewRepo: 'View repository', viewLive: 'Open live project', internal: 'Internal case', noRepo: 'Internal project · no public repository', problem: 'Problem it solves', features: 'Key features', architecture: 'Architecture', challenge: 'Technical challenge', demonstrates: 'What it shows', techUsed: 'Technologies' },
+    labels: { viewDetails: 'View details', viewRepo: 'View repository', viewLive: 'Open live project', close: 'Close', previous: 'Previous', next: 'Next', goToProject: 'Go to project', filters: 'Project filters', skip: 'Skip to content', internal: 'Internal case', noRepo: 'Internal project · no public repository', problem: 'Problem it solves', features: 'Key features', architecture: 'Architecture', challenge: 'Technical challenge', demonstrates: 'What it shows', techUsed: 'Technologies' },
     footer: 'Designed with a focus on clarity, evidence and privacy.',
   },
 }
@@ -232,11 +232,12 @@ export const education = [
 // ---------------------------------------------------------------------------
 export const stack = [
   { area: { pt: 'Linguagens', en: 'Languages' }, items: ['Python', 'PHP', 'JavaScript', 'TypeScript', 'Kotlin', 'SQL'] },
-  { area: { pt: 'Backend & APIs', en: 'Backend & APIs' }, items: ['PHP (PDO)', 'FastAPI', 'Node.js', 'Fastify', 'Zod', 'Edge Functions (Deno)', 'REST', 'Webhooks'] },
-  { area: { pt: 'Frontend', en: 'Frontend' }, items: ['React 19', 'Vue 3', 'Tailwind CSS', 'Vite', 'Pinia', 'PWA'] },
-  { area: { pt: 'Visualização de dados', en: 'Data visualization' }, items: ['MapLibre GL JS', 'Apache ECharts', 'Cytoscape.js'] },
+  { area: { pt: 'Backend & APIs', en: 'Backend & APIs' }, items: ['PHP (PDO)', 'FastAPI', 'Node.js', 'Bun', 'Fastify', 'Zod', 'Edge Functions (Deno)', 'REST'] },
+  { area: { pt: 'Frontend', en: 'Frontend' }, items: ['React 19', 'Next.js', 'Vue 3', 'Tailwind CSS', 'Vite', 'Pinia', 'PWA'] },
+  { area: { pt: 'Visualização de dados', en: 'Data visualization' }, items: ['MapLibre GL JS', 'Apache ECharts', 'Cytoscape.js', 'Recharts'] },
   { area: { pt: 'Banco de Dados', en: 'Databases' }, items: ['PostgreSQL', 'MySQL / MariaDB', 'Supabase', 'SQLite', 'Row Level Security', 'pg_cron'] },
   { area: { pt: 'Infra & DevOps', en: 'Infra & DevOps' }, items: ['Docker', 'Linux', 'Cloudflare Workers', 'Render', 'GitHub Actions', 'XAMPP / Apache', 'Redes'] },
+  { area: { pt: 'Automação', en: 'Automation' }, items: ['ExcelJS', 'Chrome DevTools Protocol', 'Webhooks'] },
   { area: { pt: 'Testes', en: 'Testing' }, items: ['Playwright', 'Node.js Test Runner'] },
   { area: { pt: 'Segurança', en: 'Security' }, items: ['MITRE ATT&CK', 'OSINT / Recon', 'Pentest (lab)', 'Forense digital', 'Sliver C2', 'RBAC / RLS'] },
 ]
@@ -259,18 +260,18 @@ export const competencies = [
 export const projects = [
   {
     id: 'sig-industrial', name: 'SIG Industrial (PCM Aerocris)', category: 'Backend & APIs', featured: true, status: 'producao',
-    repo: 'https://github.com/Meng0la/sig-industrial-public',
+    repo: null,
     tech: ['JavaScript', 'Supabase', 'PostgreSQL', 'RLS', 'Edge Functions (Deno)', 'pg_cron', 'Cloudflare Workers', 'GitHub Actions', 'PWA'],
-    short: { pt: 'Sistema de gestão industrial em produção numa fornecedora aeronáutica AS9100. Um app, quatro setores isolados por permissão.', en: 'Industrial management system in production at an AS9100 aerospace supplier. One app, four sectors isolated by permission.' },
+    short: { pt: 'Sistema de gestão industrial em produção numa fornecedora aeronáutica AS9100. Reúne manutenção, qualidade, RH e TI com acesso por perfil.', en: 'Industrial management system in production at an AS9100 aerospace supplier. Combines maintenance, quality, HR and IT with role-based access.' },
     problem: { pt: 'Manutenção, qualidade, RH e T.I. eram controlados em planilhas soltas e processos manuais, sem histórico confiável nem separação de acesso entre setores.', en: 'Maintenance, quality, HR and IT were run on scattered spreadsheets and manual processes, with no reliable history and no access separation between sectors.' },
     features: {
-      pt: ['Ordens de serviço corretivas, preventivas e preditivas com histórico, materiais, mão de obra e análise de causa raiz (5 Porquês)', 'Motor de geração automática de preventivas por frequência (dias/horímetro) com reprogramação de fim de semana', 'Quadro de programação semanal drag-and-drop e impressão/PDF de OS e relatórios', 'Módulo de Qualidade (AS9100) com OEE por inspetor, retrabalho vinculado e SLA por peça', 'Pesquisa de clima de RH 100% anônima (escrita só via Edge Function) e módulo de T.I. isolado'],
-      en: ['Corrective, preventive and predictive work orders with history, materials, labor and root-cause analysis (5 Whys)', 'Automatic preventive-order engine by frequency (days/hour-meter) with weekend rescheduling', 'Weekly drag-and-drop scheduling board and PDF export of orders and reports', 'Quality module (AS9100) with OEE per inspector, linked rework and per-part SLA', 'Fully anonymous HR climate survey (writes only via Edge Function) and an isolated IT module'],
+      pt: ['Ordens de serviço corretivas, preventivas e preditivas com histórico, materiais, mão de obra e análise de causa raiz (5 Porquês)', 'Motor de geração automática de preventivas por frequência (dias/horímetro) com reprogramação de fim de semana', 'Quadro de programação semanal drag-and-drop e impressão/PDF de OS e relatórios', 'Monitoramento das atividades da Qualidade, com apuração de horas produtivas em relação à jornada, retrabalho e SLA por peça', 'Inventário de TI com agente Windows e agenda preventiva por computador', 'Chamados de melhorias e corretivas com acompanhamento em Lista ou Kanban', 'Pesquisa de clima com respostas anonimizadas'],
+      en: ['Corrective, preventive and predictive work orders with history, materials, labor and root-cause analysis (5 Whys)', 'Automatic preventive-order engine by frequency (days/hour-meter) with weekend rescheduling', 'Weekly drag-and-drop scheduling board and PDF export of orders and reports', 'Quality activity tracking, with productive hours measured against working hours, linked rework and per-part SLA', 'IT inventory with a Windows agent and preventive maintenance scheduling per computer', 'Improvement and corrective maintenance requests tracked in list or Kanban views', 'Employee climate surveys with anonymized responses'],
     },
-    architecture: { pt: 'Frontend estático (HTML/CSS/JS puro, sem build) sobre Supabase: Postgres com RLS como fonte de verdade, Edge Functions em Deno para IA, e-mails e rotinas, pg_cron/pg_net para jobs no banco, deploy contínuo por GitHub Actions e PWA offline. 14 papéis; três setores isolados por RLS restritiva.', en: 'Static frontend (plain HTML/CSS/JS, no build) on Supabase: Postgres with RLS as the source of truth, Deno Edge Functions for AI, e-mail and routines, pg_cron/pg_net for in-database jobs, continuous deploy via GitHub Actions and an offline PWA. 14 roles; three sectors isolated by restrictive RLS.' },
+    architecture: { pt: 'Frontend estático (HTML/CSS/JS puro, sem build) sobre Supabase: Postgres com RLS como fonte de verdade, Edge Functions em Deno para IA, e-mails e rotinas, pg_cron/pg_net para jobs no banco, deploy contínuo por GitHub Actions e PWA offline. Controle de acesso por perfil e políticas RLS.', en: 'Static frontend (plain HTML/CSS/JS, no build) on Supabase: Postgres with RLS as the source of truth, Deno Edge Functions for AI, e-mail and routines, pg_cron/pg_net for in-database jobs, continuous deploy via GitHub Actions and an offline PWA. Role-based access control and RLS policies.' },
     challenges: { pt: 'Garantir isolamento real entre setores num único app público, a segurança vive no banco (RLS), não na UI, e manter anonimato ponta a ponta na pesquisa de RH.', en: 'Guaranteeing real isolation between sectors in a single public app, security lives in the database (RLS), not the UI, and keeping end-to-end anonymity in the HR survey.' },
     demonstrates: { pt: 'Capacidade de arquitetar, desenvolver e operar sozinho um sistema crítico, com decisões corretas de segurança de dados e automação.', en: 'Ability to architect, build and operate a critical system single-handedly, with sound data-security and automation decisions.' },
-    note: { pt: 'Versão pública/sanitizada do sistema. ~530 commits no repositório de trabalho.', en: 'Public/sanitized version of the system. ~530 commits in the working repository.' },
+    note: { pt: 'Sistema interno em produção.', en: 'Internal system in production.' },
   },
   {
     id: 'observabr', name: 'ObservaBR', category: 'Backend & APIs', featured: true, status: 'desenvolvimento',
@@ -324,13 +325,27 @@ export const projects = [
   {
     id: 'finic', name: 'Finic', category: 'Desenvolvimento Web', featured: true, status: 'desenvolvimento',
     repo: 'https://github.com/Meng0la/Finic',
-    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Supabase', 'Recharts', 'Groq', 'Cloudflare'],
-    short: { pt: 'Dashboard de finanças pessoais com importação de dados, gráficos e apoio de IA. Stack de ponta rodando na edge da Cloudflare.', en: 'A personal-finance dashboard with data import, charts and AI assistance. Cutting-edge stack running on the Cloudflare edge.' },
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Supabase', 'Recharts', 'Groq', 'OpenNext', 'Cloudflare Workers'],
+    short: { pt: 'Dashboard de finanças pessoais com importação de dados, gráficos e apoio de IA. Usa Next.js e Supabase, com configuração de deploy na Cloudflare via OpenNext.', en: 'A personal-finance dashboard with data import, charts and AI assistance. Uses Next.js and Supabase, with Cloudflare deployment configured through OpenNext.' },
     problem: { pt: 'Acompanhar receitas, despesas e tendências financeiras de forma visual, sem depender de planilhas.', en: 'Tracking income, expenses and financial trends visually, without relying on spreadsheets.' },
     features: { pt: ['Importação de dados financeiros via CSV e normalização', 'Dashboards e gráficos interativos (Recharts)', 'Camada de IA (Groq) para apoio à análise', 'Autenticação e persistência com Supabase (SSR)'], en: ['Financial data import via CSV and normalization', 'Interactive dashboards and charts (Recharts)', 'AI layer (Groq) for analysis assistance', 'Authentication and persistence with Supabase (SSR)'] },
-    architecture: { pt: 'App Next.js com SSR, autenticação Supabase via cookies, cálculos e parsing de CSV no servidor, e deploy na Cloudflare via adaptador OpenNext.', en: 'A Next.js app with SSR, cookie-based Supabase auth, calculations and CSV parsing on the server, deployed to Cloudflare via the OpenNext adapter.' },
+    architecture: { pt: 'App Next.js com SSR, autenticação Supabase via cookies, cálculos e parsing de CSV no servidor, com adaptação para deploy na Cloudflare via OpenNext.', en: 'A Next.js app with SSR, cookie-based Supabase auth, calculations and CSV parsing on the server, with the OpenNext adapter for Cloudflare deployments.' },
     challenges: { pt: 'Rodar um app Next.js moderno na edge da Cloudflare mantendo SSR e sessão segura.', en: 'Running a modern Next.js app on the Cloudflare edge while keeping SSR and a secure session.' },
-    demonstrates: { pt: 'Fluência com o ecossistema React/TypeScript mais atual e deploy serverless na edge.', en: 'Fluency with the most current React/TypeScript ecosystem and serverless edge deployment.' },
+    demonstrates: { pt: 'Integração de autenticação SSR, importação de CSV e visualização financeira.', en: 'Integration of SSR authentication, CSV imports and financial data visualization.' },
+  },
+  {
+    id: 'conferidor-mp', name: 'Conferidor de MP', category: 'Automação', featured: true, status: 'concluido',
+    repo: 'https://github.com/Meng0la/conferidor-mp',
+    tech: ['JavaScript', 'Bun', 'ExcelJS', 'Chrome DevTools Protocol'],
+    short: { pt: 'Automação que compara a espessura da matéria-prima em pedidos de uma planilha Excel com os registros de um portal web.', en: 'Automation that checks raw-material thickness in Excel order lines against records in a web portal.' },
+    problem: { pt: 'A conferência manual exigia abrir cada pedido no portal e comparar a medida com a planilha.', en: 'Manual verification required opening each order in the portal and comparing its measurement with the spreadsheet.' },
+    features: {
+      pt: ['Identifica as colunas da planilha pelos cabeçalhos.', 'Consulta pedidos no portal em modo de leitura.', 'Grava os resultados em uma cópia do Excel e salva o progresso para retomada.'],
+      en: ['Identifies spreadsheet columns from their headers.', 'Looks up orders in the portal in read-only mode.', 'Writes results to an Excel copy and saves progress for later resumption.'],
+    },
+    architecture: { pt: 'CLI em JavaScript, distribuída como executável com Bun. Usa ExcelJS para ler e gravar planilhas e CDP para consultar o portal na sessão autorizada do navegador.', en: 'JavaScript CLI distributed as a Bun executable. Uses ExcelJS for spreadsheet I/O and CDP to query the portal in an authorized browser session.' },
+    challenges: { pt: 'Interpretar medidas em formatos diferentes e sinalizar registros ambíguos para revisão manual.', en: 'Interpreting measurements in different formats and flagging ambiguous records for manual review.' },
+    demonstrates: { pt: 'Automação de conferência industrial, integração com Excel e retomada de processamento em lote.', en: 'Industrial verification automation, Excel integration and resumable batch processing.' },
   },
   {
     id: 'sistema-pcp', name: 'Sistema PCP', category: 'Backend & APIs', featured: true, status: 'desenvolvimento', repo: null,
@@ -377,7 +392,7 @@ export const projects = [
   },
   {
     id: 'tt-crm', name: 'TT CRM', category: 'Desenvolvimento Web', featured: false, status: 'desenvolvimento',
-    repo: 'https://github.com/Meng0la/tt-crm', tech: ['React', 'Vite', 'Supabase', 'Tailwind CSS'],
+    repo: null, tech: ['React', 'Vite', 'Supabase', 'Tailwind CSS'],
     short: { pt: 'CRM enxuto com onboarding, autenticação e dashboard, em React + Supabase.', en: 'A lean CRM with onboarding, authentication and dashboard, in React + Supabase.' },
     problem: { pt: 'Centralizar contatos/clientes e acompanhamento em um painel simples.', en: 'Centralizing contacts/customers and follow-up in a simple panel.' },
     features: { pt: ['Fluxo de onboarding e autenticação', 'Dashboard de gestão', 'Persistência em Supabase'], en: ['Onboarding and authentication flow', 'Management dashboard', 'Persistence with Supabase'] },

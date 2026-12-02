@@ -6,7 +6,7 @@ import { useT } from '../i18n'
 import { Reveal, SectionHead } from './ui'
 
 function Lightbox({ shot, onClose }) {
-  const { L } = useT()
+  const { L, t } = useT()
 
   const dialog = useRef(null)
   useDialogFocus(dialog, onClose)
@@ -23,7 +23,7 @@ function Lightbox({ shot, onClose }) {
       exit={{ opacity: 0 }}
       onClick={onClose}
     >
-      <button className="lightbox-close" type="button" onClick={onClose} aria-label="Fechar">✕</button>
+      <button className="lightbox-close" type="button" onClick={onClose} aria-label={t.labels.close}>✕</button>
       <figure className="lightbox-figure" onClick={(e) => e.stopPropagation()}>
         <img src={shot.src} width={shot.width} height={shot.height} alt={L(shot.alt)} />
         <figcaption>{L(shot.caption)}</figcaption>
