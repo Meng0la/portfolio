@@ -90,6 +90,11 @@ function ProjectModal({ p, onClose }) {
         {p.note && <p className="modal-note">{L(p.note)}</p>}
 
         <div className="modal-actions">
+          {p.liveUrl && (
+            <a className="button button-ghost" href={p.liveUrl} target="_blank" rel="noreferrer">
+              {t.labels.viewLive} ↗
+            </a>
+          )}
           {p.repo ? (
             <a className="button button-primary" href={p.repo} target="_blank" rel="noreferrer">
               {t.labels.viewRepo} ↗
